@@ -5,6 +5,7 @@ import '../../l10n/app_localizations.dart';
 import '../../state/app_settings.dart';
 import '../hadith/hadith_screen.dart';
 import '../names/names_screen.dart';
+import '../words/words_screen.dart';
 import '../../core/content/hadith.dart';
 import '../quran/bookmarks_screen.dart';
 import '../settings/settings_screen.dart';
@@ -72,6 +73,12 @@ class MoreScreen extends ConsumerWidget {
                   title: l.names99,
                   subtitle: l.names99Hint,
                   onTap: () => open(const NamesScreen()),
+                ),
+                _Item(
+                  icon: Icons.translate,
+                  title: l.wbwTitle,
+                  subtitle: l.wbwHint,
+                  onTap: () => open(const WordsScreen()),
                 ),
                 _Item(
                   icon: Icons.history_toggle_off,

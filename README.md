@@ -76,6 +76,9 @@ from the marks of the Uthmani text in `tool/tajweed.py`. Recitations are
 streamed ayah by ayah from [everyayah.com](https://everyayah.com).
 Arabic font: [Scheherazade New](https://software.sil.org/scheherazade/), SIL
 Open Font License.
+Word-by-word meanings for the ayah translation trainer: quranwbw.com, via
+[quran-api-toon](https://github.com/HsnSaboor/quran-api-toon), built into
+`assets/quran/wbw` by `tool/build_wbw.py`.
 
 ## Signing
 

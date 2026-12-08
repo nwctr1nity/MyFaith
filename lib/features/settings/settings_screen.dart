@@ -199,6 +199,15 @@ class SettingsScreen extends ConsumerWidget {
             subtitle: Text(l.backupRestoreHint),
             onTap: () => _restoreBackup(context, controller),
           ),
+          _SectionHeader(l.wbwTitle),
+          ListTile(
+            leading: const Icon(Icons.restart_alt),
+            title: Text(l.wbwReset),
+            subtitle: Text(
+              l.wbwResetHint(settings.wordProgress(_ayahCount).count),
+            ),
+            onTap: () => _resetWords(context, controller),
+          ),
           const SizedBox(height: 24),
         ],
       ),
@@ -266,6 +275,36 @@ class SettingsScreen extends ConsumerWidget {
     } on Exception catch (error) {
       messenger.showSnackBar(SnackBar(content: Text('$error')));
     }
+  }
+
+  static const _ayahCount = 6236;
+
+  static Future<void> _resetWords(
+    BuildContext context,
+    SettingsController controller,
+  ) async {
+    final l = AppLocalizations.of(context)!;
+    final messenger = ScaffoldMessenger.of(context);
+    final confirmed = await showDialog<bool>(
+      context: context,
+      builder: (context) => AlertDialog(
+        title: Text(l.wbwReset),
+        content: Text(l.wbwResetConfirm),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(context).pop(false),
+            child: Text(MaterialLocalizations.of(context).cancelButtonLabel),
+          ),
+          FilledButton(
+            onPressed: () => Navigator.of(context).pop(true),
+            child: Text(l.wbwResetAction),
+          ),
+        ],
+      ),
+    );
+    if (confirmed != true) return;
+    controller.resetWordProgress();
+    messenger.showSnackBar(SnackBar(content: Text(l.wbwResetDone)));
   }
 
   static String _signed(int n) => n > 0 ? '+$n' : '$n';

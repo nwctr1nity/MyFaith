@@ -83,6 +83,7 @@ flutter:
     - assets/quran/surahs.json
     - assets/quran/layout.json
     - assets/quran/s/
+    - assets/quran/wbw/
     - assets/tafsir/ru/
     - assets/tafsir/en/
     - assets/tafsir/ar/

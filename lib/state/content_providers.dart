@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../core/content/hadith.dart';
 import '../core/content/quran.dart';
+import '../core/content/word_quiz.dart';
 
 final surahIndexProvider = FutureProvider<List<SurahInfo>>((ref) async {
   final raw = await rootBundle.loadString('assets/quran/surahs.json');
@@ -50,3 +51,18 @@ final quranCorpusProvider = FutureProvider<List<SurahText>>((ref) async {
     for (final s in surahs) await ref.watch(surahTextProvider(s.number).future),
   ];
 });
+
+/// Word-by-word meanings for the translation trainer: Russian, or English
+/// for every other language of the app.
+final wordBookProvider = FutureProvider.family<WordBook, String>((
+  ref,
+  language,
+) async {
+  final raw = await rootBundle.loadString(
+    'assets/quran/wbw/${wordBookLanguage(language)}.json',
+  );
+  return WordBook.fromJson(jsonDecode(raw));
+});
+
+String wordBookLanguage(String languageCode) =>
+    languageCode == 'ru' ? 'ru' : 'en';

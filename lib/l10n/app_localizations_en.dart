@@ -616,7 +616,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get sourcesOther =>
-      'Prayer times: adhan_dart. Cities: GeoNames, CC BY 4.0. Arabic font: Scheherazade New, SIL Open Font License. Data collected from the open projects quran-api, hadith-api and tafsir_api. The translations belong to their authors and are used here for personal, non-commercial reading. Transliteration: quran-api (Latin); the Cyrillic one is derived from it automatically and is only a reading aid. Tajweed colours are derived by the app from the marks of the Uthmani text and do not replace learning with a teacher. Recitations are streamed from everyayah.com and need an internet connection. Dhikr, dua and the 99 names give their hadith sources on each card.';
+      'Prayer times: adhan_dart. Cities: GeoNames, CC BY 4.0. Arabic font: Scheherazade New, SIL Open Font License. Data collected from the open projects quran-api, hadith-api and tafsir_api. The translations belong to their authors and are used here for personal, non-commercial reading. Transliteration: quran-api (Latin); the Cyrillic one is derived from it automatically and is only a reading aid. Tajweed colours are derived by the app from the marks of the Uthmani text and do not replace learning with a teacher. Recitations are streamed from everyayah.com and need an internet connection. Dhikr, dua and the 99 names give their hadith sources on each card. Word-by-word meanings for the ayah translation trainer: quranwbw.com, through the quran-api-toon project.';
 
   @override
   String get sourcesAdhan =>
@@ -1173,4 +1173,131 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get noFavoriteHadiths =>
       'No favourites yet. Press the star on a hadith to keep it here.';
+
+  @override
+  String get wbwTitle => 'Ayah translation';
+
+  @override
+  String get wbwHint => 'Match each word with its meaning';
+
+  @override
+  String wbwProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Translated $doneString of $totalString ayahs';
+  }
+
+  @override
+  String get wbwEasy => 'Easy';
+
+  @override
+  String get wbwMedium => 'Medium';
+
+  @override
+  String get wbwHard => 'Hard';
+
+  @override
+  String get wbwEasyHint => 'Short ayahs, up to 6 words';
+
+  @override
+  String get wbwMediumHint => 'From 7 to 12 words';
+
+  @override
+  String get wbwHardHint => 'Long ayahs, 13 words and more';
+
+  @override
+  String get wbwBySurah => 'Choose a surah';
+
+  @override
+  String get wbwBySurahHint => 'Every ayah from the first to the last';
+
+  @override
+  String wbwCount(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString of $totalString';
+  }
+
+  @override
+  String wbwAyahOf(int n, int total) {
+    return 'Ayah $n of $total';
+  }
+
+  @override
+  String get wbwErase => 'Erase';
+
+  @override
+  String get wbwCheck => 'Done';
+
+  @override
+  String get wbwNext => 'Next';
+
+  @override
+  String get wbwChangeSurah => 'Change surah';
+
+  @override
+  String get wbwRight => 'All correct';
+
+  @override
+  String wbwWrong(int count) {
+    return 'Wrong: $count. Fix the red boxes';
+  }
+
+  @override
+  String get wbwLetters =>
+      'An ayah of separate letters. Only Allah knows their meaning.';
+
+  @override
+  String get wbwLevelDone => 'Every ayah of this level is translated';
+
+  @override
+  String get wbwLevelDoneHint =>
+      'Try another level, or reset the progress in the settings.';
+
+  @override
+  String get wbwSurahDone => 'That was the last ayah of the surah';
+
+  @override
+  String get wbwHow =>
+      'Tap a word below and it goes into the highlighted box. Tap another box to fill it first.';
+
+  @override
+  String get wbwFullTranslation => 'Translation of the ayah';
+
+  @override
+  String get wbwReset => 'Reset the translation progress';
+
+  @override
+  String wbwResetHint(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Translated ayahs: $countString';
+  }
+
+  @override
+  String get wbwResetConfirm =>
+      'The marks of translated ayahs will be deleted, and they will be offered again.';
+
+  @override
+  String get wbwResetAction => 'Reset';
+
+  @override
+  String get wbwResetDone => 'Progress reset';
+
+  @override
+  String get wbwSkip => 'Another ayah';
 }

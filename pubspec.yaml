@@ -88,9 +88,9 @@ flutter:
     - assets/tafsir/ar/
     - assets/hadith/daily.json
   fonts:
-    - family: AmiriQuran
+    - family: ScheherazadeNew
       fonts:
-        - asset: assets/fonts/AmiriQuran.ttf
+        - asset: assets/fonts/ScheherazadeNew-Regular.ttf
 
   # To add assets to your application, add an assets section, like this:
   # assets:

@@ -10,7 +10,7 @@ Sources, all fetched from GitHub and cached in cache_dir:
 - Tafsir: github.com/spa5k/tafsir_api, Al-Mukhtasar in Russian, English, Arabic
 - Hadith: github.com/fawazahmed0/hadith-api, Sahih al-Bukhari in Arabic,
   English (Muhsin Khan) and Russian (Abdullah Nirsha)
-- Font: github.com/aliftype/amiri, Amiri Quran (SIL Open Font License)
+- Font: github.com/google/fonts, Scheherazade New by SIL (SIL Open Font License)
 
 - Transliteration: quran-api edition ara-quran-la1 (Latin); the Cyrillic one is
   derived from it letter by letter in this script
@@ -240,13 +240,20 @@ def build_hadith(cache):
 
 
 def build_font(cache):
-    src = fetch(cache, "AmiriQuran.ttf", f"{RAW}/aliftype/amiri/main/fonts/AmiriQuran.ttf")
+    # Scheherazade New places each vowel mark by the anchors of its own
+    # letter, so a fatha sits close to a short letter and clears a tall one.
+    src = fetch(
+        cache, "ScheherazadeNew-Regular.ttf",
+        f"{RAW}/google/fonts/main/ofl/scheherazadenew/ScheherazadeNew-Regular.ttf",
+    )
     os.makedirs("assets/fonts", exist_ok=True)
-    with open(src, "rb") as f, open("assets/fonts/AmiriQuran.ttf", "wb") as out:
+    with open(src, "rb") as f, open(
+        "assets/fonts/ScheherazadeNew-Regular.ttf", "wb"
+    ) as out:
         out.write(f.read())
-    fetch(cache, "OFL.txt", f"{RAW}/aliftype/amiri/main/OFL.txt")
+    fetch(cache, "OFL.txt", f"{RAW}/silnrsi/font-scheherazade/master/OFL.txt")
     with open(os.path.join(cache, "OFL.txt"), "rb") as f, open(
-        "assets/fonts/AmiriQuran-OFL.txt", "wb"
+        "assets/fonts/ScheherazadeNew-OFL.txt", "wb"
     ) as out:
         out.write(f.read())
 

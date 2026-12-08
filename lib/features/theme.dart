@@ -2,8 +2,8 @@ import 'package:material_ui/material_ui.dart';
 
 const _seed = Color(0xFF0F6B55);
 
-/// Font family of the bundled Amiri Quran face, for Arabic scripture.
-const quranFont = 'AmiriQuran';
+/// Font family of the bundled Scheherazade New face, for Arabic scripture.
+const quranFont = 'ScheherazadeNew';
 
 ThemeData buildTheme(Brightness brightness) {
   final scheme = ColorScheme.fromSeed(seedColor: _seed, brightness: brightness);

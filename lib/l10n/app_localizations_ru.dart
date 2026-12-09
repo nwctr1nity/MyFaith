@@ -617,7 +617,7 @@ class AppLocalizationsRu extends AppLocalizations {
 
   @override
   String get sourcesOther =>
-      'Время молитвы: adhan_dart. Города: GeoNames, CC BY 4.0. Арабский шрифт: Amiri Quran, SIL Open Font License. Данные собраны из открытых проектов quran-api, hadith-api и tafsir_api. Переводы принадлежат их авторам и используются здесь для личного некоммерческого чтения. Транскрипция: quran-api (латиница), кириллица получена из неё автоматически и служит только подсказкой для чтения. Цвета таджвида приложение выводит из знаков усманского письма, они не заменяют обучение с учителем. Записи чтецов загружаются с everyayah.com, для них нужен интернет. У зикров и дуа источник указан на каждой карточке.';
+      'Время молитвы: adhan_dart. Города: GeoNames, CC BY 4.0. Арабский шрифт: Scheherazade New, SIL Open Font License. Данные собраны из открытых проектов quran-api, hadith-api и tafsir_api. Переводы принадлежат их авторам и используются здесь для личного некоммерческого чтения. Транскрипция: quran-api (латиница), кириллица получена из неё автоматически и служит только подсказкой для чтения. Цвета таджвида приложение выводит из знаков усманского письма, они не заменяют обучение с учителем. Записи чтецов загружаются с everyayah.com, для них нужен интернет. У зикров и дуа источник указан на каждой карточке. Пословный перевод для тренажёра «Переводы аятов»: quranwbw.com, через проект quran-api-toon.';
 
   @override
   String get sourcesAdhan =>
@@ -1179,4 +1179,131 @@ class AppLocalizationsRu extends AppLocalizations {
   @override
   String get noFavoriteHadiths =>
       'Пока пусто. Нажмите на звёздочку у хадиса, чтобы сохранить его здесь.';
+
+  @override
+  String get wbwTitle => 'Переводы аятов';
+
+  @override
+  String get wbwHint => 'Сопоставьте слова с переводом';
+
+  @override
+  String wbwProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'Переведено $doneString из $totalString аятов';
+  }
+
+  @override
+  String get wbwEasy => 'Лёгкий';
+
+  @override
+  String get wbwMedium => 'Средний';
+
+  @override
+  String get wbwHard => 'Сложный';
+
+  @override
+  String get wbwEasyHint => 'Короткие аяты, до 6 слов';
+
+  @override
+  String get wbwMediumHint => 'От 7 до 12 слов';
+
+  @override
+  String get wbwHardHint => 'Длинные аяты, от 13 слов';
+
+  @override
+  String get wbwBySurah => 'Выбрать суру';
+
+  @override
+  String get wbwBySurahHint => 'Все аяты подряд, с первого до последнего';
+
+  @override
+  String wbwCount(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString из $totalString';
+  }
+
+  @override
+  String wbwAyahOf(int n, int total) {
+    return 'Аят $n из $total';
+  }
+
+  @override
+  String get wbwErase => 'Стереть';
+
+  @override
+  String get wbwCheck => 'Готово';
+
+  @override
+  String get wbwNext => 'Далее';
+
+  @override
+  String get wbwChangeSurah => 'Сменить суру';
+
+  @override
+  String get wbwRight => 'Всё верно';
+
+  @override
+  String wbwWrong(int count) {
+    return 'Ошибок: $count. Исправьте красные окошки';
+  }
+
+  @override
+  String get wbwLetters =>
+      'Аят из отдельных букв. Их смысл знает только Аллах.';
+
+  @override
+  String get wbwLevelDone => 'Все аяты этого уровня переведены';
+
+  @override
+  String get wbwLevelDoneHint =>
+      'Выберите другой уровень или сбросьте прогресс в настройках.';
+
+  @override
+  String get wbwSurahDone => 'Это был последний аят суры';
+
+  @override
+  String get wbwHow =>
+      'Нажмите слово внизу, и оно встанет в выделенное окошко. Чтобы заполнить другое окошко, сначала нажмите на него.';
+
+  @override
+  String get wbwFullTranslation => 'Перевод аята';
+
+  @override
+  String get wbwReset => 'Сбросить прогресс переводов';
+
+  @override
+  String wbwResetHint(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'Переведено аятов: $countString';
+  }
+
+  @override
+  String get wbwResetConfirm =>
+      'Отметки о переведённых аятах удалятся, и эти аяты снова будут попадаться.';
+
+  @override
+  String get wbwResetAction => 'Сбросить';
+
+  @override
+  String get wbwResetDone => 'Прогресс сброшен';
+
+  @override
+  String get wbwSkip => 'Другой аят';
 }

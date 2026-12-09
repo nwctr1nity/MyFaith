@@ -5,6 +5,7 @@ import 'package:material_ui/material_ui.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 import '../core/alarms/alarm_settings.dart';
+import '../core/content/word_quiz.dart';
 import '../core/prayer/prayer_calculator.dart';
 import '../core/ramadan.dart';
 
@@ -389,6 +390,10 @@ class AppSettings {
 
   /// Correct answers in a row in the names quiz, best ever.
   int get namesBest => _int('namesBest', 0, min: 0);
+
+  /// Ayahs matched word by word in the translation trainer, one bit each.
+  WordProgress wordProgress(int ayahCount) =>
+      WordProgress.decode(_data['wbwDone'], ayahCount);
 }
 
 /// Overridden in `main` with the instance loaded before the first frame.
@@ -479,6 +484,13 @@ class SettingsController extends Notifier<AppSettings> {
   }
 
   void setLastRead(AyahRef ref) => setValue('qLast', ref.key);
+
+  void markAyahMatched(int index, int ayahCount) => setValue(
+    'wbwDone',
+    state.wordProgress(ayahCount).encodeWith(index),
+  );
+
+  void resetWordProgress() => setValue('wbwDone', null);
 
   void toggleHadithFavorite(int number) {
     final list = [...state.hadithFavorites];

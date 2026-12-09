@@ -608,7 +608,7 @@ class AppLocalizationsAr extends AppLocalizations {
 
   @override
   String get sourcesOther =>
-      'مواقيت الصلاة: adhan_dart. المدن: GeoNames، CC BY 4.0. الخط العربي: Amiri Quran برخصة SIL Open Font. جُمعت البيانات من المشاريع المفتوحة quran-api و hadith-api و tafsir_api. الترجمات ملك لأصحابها وتُستخدم هنا للقراءة الشخصية غير التجارية. النطق بالحروف اللاتينية من quran-api. ألوان التجويد يستخرجها التطبيق من علامات الرسم العثماني ولا تغني عن التلقي من معلم. التلاوات تُبث من everyayah.com وتحتاج إلى الإنترنت.';
+      'مواقيت الصلاة: adhan_dart. المدن: GeoNames، CC BY 4.0. الخط العربي: Scheherazade New برخصة SIL Open Font. جُمعت البيانات من المشاريع المفتوحة quran-api و hadith-api و tafsir_api. الترجمات ملك لأصحابها وتُستخدم هنا للقراءة الشخصية غير التجارية. النطق بالحروف اللاتينية من quran-api. ألوان التجويد يستخرجها التطبيق من علامات الرسم العثماني ولا تغني عن التلقي من معلم. التلاوات تُبث من everyayah.com وتحتاج إلى الإنترنت. المعاني كلمة بكلمة في تمرين ترجمة الآيات: quranwbw.com عبر مشروع quran-api-toon.';
 
   @override
   String get sourcesAdhan =>
@@ -1163,4 +1163,129 @@ class AppLocalizationsAr extends AppLocalizations {
   @override
   String get noFavoriteHadiths =>
       'لا توجد أحاديث مفضلة بعد. اضغط على النجمة عند الحديث لحفظه هنا.';
+
+  @override
+  String get wbwTitle => 'ترجمة الآيات';
+
+  @override
+  String get wbwHint => 'طابق كل كلمة بمعناها';
+
+  @override
+  String wbwProgress(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return 'تُرجمت $doneString من $totalString آية';
+  }
+
+  @override
+  String get wbwEasy => 'سهل';
+
+  @override
+  String get wbwMedium => 'متوسط';
+
+  @override
+  String get wbwHard => 'صعب';
+
+  @override
+  String get wbwEasyHint => 'آيات قصيرة حتى 6 كلمات';
+
+  @override
+  String get wbwMediumHint => 'من 7 إلى 12 كلمة';
+
+  @override
+  String get wbwHardHint => 'آيات طويلة من 13 كلمة';
+
+  @override
+  String get wbwBySurah => 'اختر سورة';
+
+  @override
+  String get wbwBySurahHint => 'كل الآيات من الأولى إلى الأخيرة';
+
+  @override
+  String wbwCount(int done, int total) {
+    final intl.NumberFormat doneNumberFormat = intl.NumberFormat.decimalPattern(
+      localeName,
+    );
+    final String doneString = doneNumberFormat.format(done);
+    final intl.NumberFormat totalNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String totalString = totalNumberFormat.format(total);
+
+    return '$doneString من $totalString';
+  }
+
+  @override
+  String wbwAyahOf(int n, int total) {
+    return 'الآية $n من $total';
+  }
+
+  @override
+  String get wbwErase => 'امسح';
+
+  @override
+  String get wbwCheck => 'تم';
+
+  @override
+  String get wbwNext => 'التالي';
+
+  @override
+  String get wbwChangeSurah => 'غيّر السورة';
+
+  @override
+  String get wbwRight => 'كلها صحيحة';
+
+  @override
+  String wbwWrong(int count) {
+    return 'أخطاء: $count. صحّح المربعات الحمراء';
+  }
+
+  @override
+  String get wbwLetters => 'آية من حروف مقطعة، الله أعلم بمرادها.';
+
+  @override
+  String get wbwLevelDone => 'تُرجمت كل آيات هذا المستوى';
+
+  @override
+  String get wbwLevelDoneHint =>
+      'اختر مستوى آخر أو أعد ضبط التقدم من الإعدادات.';
+
+  @override
+  String get wbwSurahDone => 'كانت هذه آخر آية في السورة';
+
+  @override
+  String get wbwHow =>
+      'اضغط كلمة في الأسفل فتنتقل إلى المربع المحدد. اضغط مربعًا آخر لتملأه أولًا.';
+
+  @override
+  String get wbwFullTranslation => 'معنى الآية';
+
+  @override
+  String get wbwReset => 'إعادة ضبط تقدم الترجمة';
+
+  @override
+  String wbwResetHint(int count) {
+    final intl.NumberFormat countNumberFormat =
+        intl.NumberFormat.decimalPattern(localeName);
+    final String countString = countNumberFormat.format(count);
+
+    return 'الآيات المترجمة: $countString';
+  }
+
+  @override
+  String get wbwResetConfirm => 'ستُحذف علامات الآيات المترجمة وستظهر من جديد.';
+
+  @override
+  String get wbwResetAction => 'إعادة الضبط';
+
+  @override
+  String get wbwResetDone => 'أُعيد ضبط التقدم';
+
+  @override
+  String get wbwSkip => 'آية أخرى';
 }

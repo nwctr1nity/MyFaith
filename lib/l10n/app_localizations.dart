@@ -1195,7 +1195,7 @@ abstract class AppLocalizations {
   /// No description provided for @sourcesOther.
   ///
   /// In en, this message translates to:
-  /// **'Prayer times: adhan_dart. Cities: GeoNames, CC BY 4.0. Arabic font: Amiri Quran, SIL Open Font License. Data collected from the open projects quran-api, hadith-api and tafsir_api. The translations belong to their authors and are used here for personal, non-commercial reading. Transliteration: quran-api (Latin); the Cyrillic one is derived from it automatically and is only a reading aid. Tajweed colours are derived by the app from the marks of the Uthmani text and do not replace learning with a teacher. Recitations are streamed from everyayah.com and need an internet connection. Dhikr, dua and the 99 names give their hadith sources on each card.'**
+  /// **'Prayer times: adhan_dart. Cities: GeoNames, CC BY 4.0. Arabic font: Scheherazade New, SIL Open Font License. Data collected from the open projects quran-api, hadith-api and tafsir_api. The translations belong to their authors and are used here for personal, non-commercial reading. Transliteration: quran-api (Latin); the Cyrillic one is derived from it automatically and is only a reading aid. Tajweed colours are derived by the app from the marks of the Uthmani text and do not replace learning with a teacher. Recitations are streamed from everyayah.com and need an internet connection. Dhikr, dua and the 99 names give their hadith sources on each card. Word-by-word meanings for the ayah translation trainer: quranwbw.com, through the quran-api-toon project.'**
   String get sourcesOther;
 
   /// No description provided for @sourcesAdhan.
@@ -2163,6 +2163,192 @@ abstract class AppLocalizations {
   /// In en, this message translates to:
   /// **'No favourites yet. Press the star on a hadith to keep it here.'**
   String get noFavoriteHadiths;
+
+  /// No description provided for @wbwTitle.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah translation'**
+  String get wbwTitle;
+
+  /// No description provided for @wbwHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Match each word with its meaning'**
+  String get wbwHint;
+
+  /// No description provided for @wbwProgress.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated {done} of {total} ayahs'**
+  String wbwProgress(int done, int total);
+
+  /// No description provided for @wbwEasy.
+  ///
+  /// In en, this message translates to:
+  /// **'Easy'**
+  String get wbwEasy;
+
+  /// No description provided for @wbwMedium.
+  ///
+  /// In en, this message translates to:
+  /// **'Medium'**
+  String get wbwMedium;
+
+  /// No description provided for @wbwHard.
+  ///
+  /// In en, this message translates to:
+  /// **'Hard'**
+  String get wbwHard;
+
+  /// No description provided for @wbwEasyHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Short ayahs, up to 6 words'**
+  String get wbwEasyHint;
+
+  /// No description provided for @wbwMediumHint.
+  ///
+  /// In en, this message translates to:
+  /// **'From 7 to 12 words'**
+  String get wbwMediumHint;
+
+  /// No description provided for @wbwHardHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Long ayahs, 13 words and more'**
+  String get wbwHardHint;
+
+  /// No description provided for @wbwBySurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Choose a surah'**
+  String get wbwBySurah;
+
+  /// No description provided for @wbwBySurahHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Every ayah from the first to the last'**
+  String get wbwBySurahHint;
+
+  /// No description provided for @wbwCount.
+  ///
+  /// In en, this message translates to:
+  /// **'{done} of {total}'**
+  String wbwCount(int done, int total);
+
+  /// No description provided for @wbwAyahOf.
+  ///
+  /// In en, this message translates to:
+  /// **'Ayah {n} of {total}'**
+  String wbwAyahOf(int n, int total);
+
+  /// No description provided for @wbwErase.
+  ///
+  /// In en, this message translates to:
+  /// **'Erase'**
+  String get wbwErase;
+
+  /// No description provided for @wbwCheck.
+  ///
+  /// In en, this message translates to:
+  /// **'Done'**
+  String get wbwCheck;
+
+  /// No description provided for @wbwNext.
+  ///
+  /// In en, this message translates to:
+  /// **'Next'**
+  String get wbwNext;
+
+  /// No description provided for @wbwChangeSurah.
+  ///
+  /// In en, this message translates to:
+  /// **'Change surah'**
+  String get wbwChangeSurah;
+
+  /// No description provided for @wbwRight.
+  ///
+  /// In en, this message translates to:
+  /// **'All correct'**
+  String get wbwRight;
+
+  /// No description provided for @wbwWrong.
+  ///
+  /// In en, this message translates to:
+  /// **'Wrong: {count}. Fix the red boxes'**
+  String wbwWrong(int count);
+
+  /// No description provided for @wbwLetters.
+  ///
+  /// In en, this message translates to:
+  /// **'An ayah of separate letters. Only Allah knows their meaning.'**
+  String get wbwLetters;
+
+  /// No description provided for @wbwLevelDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Every ayah of this level is translated'**
+  String get wbwLevelDone;
+
+  /// No description provided for @wbwLevelDoneHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Try another level, or reset the progress in the settings.'**
+  String get wbwLevelDoneHint;
+
+  /// No description provided for @wbwSurahDone.
+  ///
+  /// In en, this message translates to:
+  /// **'That was the last ayah of the surah'**
+  String get wbwSurahDone;
+
+  /// No description provided for @wbwHow.
+  ///
+  /// In en, this message translates to:
+  /// **'Tap a word below and it goes into the highlighted box. Tap another box to fill it first.'**
+  String get wbwHow;
+
+  /// No description provided for @wbwFullTranslation.
+  ///
+  /// In en, this message translates to:
+  /// **'Translation of the ayah'**
+  String get wbwFullTranslation;
+
+  /// No description provided for @wbwReset.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset the translation progress'**
+  String get wbwReset;
+
+  /// No description provided for @wbwResetHint.
+  ///
+  /// In en, this message translates to:
+  /// **'Translated ayahs: {count}'**
+  String wbwResetHint(int count);
+
+  /// No description provided for @wbwResetConfirm.
+  ///
+  /// In en, this message translates to:
+  /// **'The marks of translated ayahs will be deleted, and they will be offered again.'**
+  String get wbwResetConfirm;
+
+  /// No description provided for @wbwResetAction.
+  ///
+  /// In en, this message translates to:
+  /// **'Reset'**
+  String get wbwResetAction;
+
+  /// No description provided for @wbwResetDone.
+  ///
+  /// In en, this message translates to:
+  /// **'Progress reset'**
+  String get wbwResetDone;
+
+  /// No description provided for @wbwSkip.
+  ///
+  /// In en, this message translates to:
+  /// **'Another ayah'**
+  String get wbwSkip;
 }
 
 class _AppLocalizationsDelegate
